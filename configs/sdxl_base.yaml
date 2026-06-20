@@ -1,0 +1,67 @@
+# ============================================================
+# Hybrid Hierarchical Text-to-Image Pipeline Configuration
+# ============================================================
+
+# ---- Pipeline Mode ----
+pipeline: "hybrid" # hybrid | diffusion_only | threed_only
+
+# ---- LLM Scene Parser ----
+parser:
+  provider: "deepseek" # deepseek | openai | local
+  model: "deepseek-chat" # deepseek-chat | gpt-4o-mini | Qwen/Qwen2-7B-Instruct
+  api_endpoint: null # null = 使用 provider 默认端点
+  api_key: null # null = 从环境变量读取 (DEEPSEEK_API_KEY / OPENAI_API_KEY)
+  temperature: 0.3
+
+# ---- 3D / Foreground Generation ----
+threed:
+  backend: "shape" # "inpainting" | "shape" | "dreamgaussian"
+  dreamgaussian_path: "./dreamgaussian"
+  inpainting_model: "diffusers/stable-diffusion-xl-1.0-inpainting-0.1"
+  sds_steps: 500
+  resolution: 512
+
+# ---- Background Diffusion ----
+diffusion:
+  model: "stabilityai/stable-diffusion-xl-base-1.0"
+  variant: "fp16"
+  height: 1024
+  width: 1024
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  enable_vae_tiling: true
+  enable_attention_slicing: true
+  # Compositional denoising
+  use_compositional_denoising: true
+  mask_dilation: 8
+
+# ---- Composition & Harmonization ----
+composite:
+  harmonize: true
+  harmonizer_model: null # null = 用简单的泊松融合
+  blend_sigma: 3.0
+  lighting_correction: true
+
+# ---- Training (LoRA) ----
+lora:
+  rank: 64
+  alpha: 128
+  target_modules: ["to_q", "to_k", "to_v", "to_out.0"]
+  lr: 1e-4
+  batch_size: 1
+  max_steps: 1000
+  save_steps: 200
+  resolution: 1024
+
+# ---- Data ----
+data:
+  train_dir: "./data/train"
+  caption_file: null
+  center_crop: true
+  random_flip: true
+
+# ---- Evaluation ----
+eval:
+  fid_batch_size: 16
+  clip_model: "ViT-B/32"
+  real_image_dir: "./data/eval/real_images"

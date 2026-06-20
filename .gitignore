@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
+.conda/
+*.egg
+
+# Model weights & cache
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+notebooks/shap_e_model_cache/
+
+# Generated outputs
+outputs/
+
+# External dependencies
+shap-e/
+dreamgaussian/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# API keys
+*_API_KEY*
