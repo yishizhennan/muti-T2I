@@ -14,6 +14,16 @@ shap-e
 pyrender
 # trimesh included with shap-e
 
+# Motion Diffusion (Zicheng)
+open-clip-torch>=2.20.0
+# CLIP (fallback if open-clip fails):
+#   pip install git+https://github.com/openai/CLIP.git
+
+# Evaluation Metrics
+torchvision>=0.15.0
+scipy>=1.10.0
+lpips>=0.1.4
+
 # Image Processing
 Pillow>=10.0.0
 opencv-python>=4.8.0
